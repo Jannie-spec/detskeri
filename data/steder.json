@@ -3,10 +3,10 @@
   "bornholmertaarnet": {
    "name": "Bornholmertårnet",
    "url": "https://www.bornholmertaarnet.dk/",
-   "hash": "ea3d4d6e9555def0",
+   "hash": "194df02c9de10b5c",
    "ok": "2026-10-18",
    "events": [],
-   "changed": "2026-10-23"
+   "changed": "2026-12-09"
   },
   "sandvighavn": {
    "name": "Dideriks Veranda / Hotel Sandvig Havn",
@@ -17,5 +17,5 @@
    "changed": "2026-12-08"
   }
  },
- "generated": "2026-12-08T18:01"
+ "generated": "2026-12-09T20:30"
 }
