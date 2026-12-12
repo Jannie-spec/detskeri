@@ -21,6 +21,7 @@ T = {
            "req": "Please fill in name, date and venue.", "subject": "New event", "back": "Back to the calendar"},
     "de": {"title": "Veranstaltung eintragen", "link": "Veranstaltung eintragen",
            "lead": "Sie veranstalten ein Konzert, einen Markt, eine Führung oder etwas anderes auf Bornholm? Erzählen Sie uns davon, dann kommt es in den Kalender und in den wöchentlichen Newsletter.",
+           "desc": "Sie veranstalten etwas auf Bornholm? Erzählen Sie uns davon, dann kommt es in den Kalender und in den wöchentlichen Newsletter.",   # metabeskrivelse under 160 tegn
            "f": ["Name der Veranstaltung", "Datum", "Enddatum (bei mehreren Tagen)", "Uhrzeit", "Ort (Name und Adresse)", "Ort/Stadt", "Link zu weiteren Infos oder Tickets", "Kurze Beschreibung", "Ihr Name", "Ihre E-Mail oder Telefonnummer"],
            "send": "Vorschlag senden", "note": "Wenn Sie auf „Vorschlag senden“ drücken, öffnet sich Ihr E-Mail-Programm mit einer fertigen E-Mail an uns. Sie müssen nur noch senden. Falls das nicht klappt, schreiben Sie direkt an",
            "req": "Bitte Name, Datum und Ort ausfüllen.", "subject": "Neue Veranstaltung", "back": "Zurück zum Kalender"},
@@ -35,7 +36,7 @@ TYPES = ["text", "date", "date", "text", "text", "select", "url", "textarea", "t
 
 def link_text(lang): return T[lang]["link"]
 
-def page(lang, up, home, langs_html, hreflang, canon):
+def page(lang, up, home, langs_html, hreflang, canon, oglocale="da_DK"):
     t = T[lang]
     fields = []
     for k, ty, lab in zip(KEYS, TYPES, t["f"]):
@@ -56,9 +57,19 @@ def page(lang, up, home, langs_html, hreflang, canon):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(t["title"])} – detskeri.dk</title>
-<meta name="description" content="{E(t["lead"])}">
+<meta name="description" content="{E(t.get("desc", t["lead"]))}">
 <link rel="canonical" href="{canon}">
 {hreflang}
+<meta property="og:title" content="{E(t["title"])}">
+<meta property="og:description" content="{E(t.get("desc", t["lead"]))}">
+<meta property="og:url" content="{canon}">
+<meta property="og:locale" content="{oglocale}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="detskeri.dk">
+<meta property="og:image" content="https://detskeri.dk/del.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e5e9e1">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">

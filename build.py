@@ -81,15 +81,15 @@ ABOUT = {
 def seo_title(g):
     if LANG == "da": return f"Det sker {g_in(g)} i dag – arrangementer, film og spisesteder"
     if LANG == "en": return f"What's on {g_in(g)} today – events, films and restaurants"
-    if LANG == "de": return f"Was ist los {g_in(g)} heute – Veranstaltungen, Filme und Restaurants"
+    if LANG == "de": return f"Was ist los {g_in(g)} heute – Veranstaltungen, Filme, Restaurants"   # under 70 tegn
     return f"Det händer {g_in(g)} i dag – evenemang, film och matställen"
 
 def seo_desc(g, n_today, n_week):
-    place = g["name"]
-    if LANG == "da": return f"Se hvad der sker {g_in(g)} i dag og de næste dage: {n_week} arrangementer – koncerter, film, teater, kirke og børneaktiviteter – og spisesteder med åbent. Opdateres hver morgen."
-    if LANG == "en": return f"See what's on {g_in(g)} today and the next few days: {n_week} events – concerts, films, theatre, church and things for children – and restaurants that are open. Updated every morning."
-    if LANG == "de": return f"Was ist heute und in den nächsten Tagen {g_in(g)} los: {n_week} Veranstaltungen – Konzerte, Filme, Theater, Kirche und Kinderaktivitäten – und geöffnete Restaurants. Jeden Morgen aktualisiert."
-    return f"Se vad som händer {g_in(g)} i dag och de närmaste dagarna: {n_week} evenemang – konserter, film, teater, kyrka och barnaktiviteter – och matställen som har öppet. Uppdateras varje morgon."
+    # højst ca. 150 tegn, også med "på Bornholm" og trecifret antal (Ahrefs/Google klipper over 155-160)
+    if LANG == "da": return f"Se hvad der sker {g_in(g)} i dag og de næste dage: {n_week} arrangementer, film og børneaktiviteter samt spisesteder med åbent. Opdateres hver morgen."
+    if LANG == "en": return f"See what's on {g_in(g)} today and the next few days: {n_week} events, films and things for children, plus open restaurants. Updated every morning."
+    if LANG == "de": return f"Was ist heute und in den nächsten Tagen {g_in(g)} los? {n_week} Veranstaltungen, Filme und Kinderprogramm, dazu geöffnete Restaurants. Täglich neu."
+    return f"Se vad som händer {g_in(g)} i dag och de närmaste dagarna: {n_week} evenemang, film och barnaktiviteter samt öppna matställen. Uppdateras varje morgon."
 
 def render_about(g, depth):
     i = LANGS.index(LANG)
@@ -107,6 +107,19 @@ def breadcrumbs(g):
     return {"@type": "BreadcrumbList", "itemListElement": items}
 
 FB_BORNHOLM = "https://www.facebook.com/profile.php?id=61595319058631"     # Facebook-siden "Det sker på Bornholm"
+OGLOCALE = {"da": "da_DK", "en": "en_GB", "de": "de_DE", "sv": "sv_SE"}
+# forsidens metabeskrivelse (110-155 tegn); den synlige tekst på siden er uændret
+FORSIDE_DESC = {
+    "da": "Find dagens arrangementer, film og spisesteder med åbent i Rønne, Svaneke, Allinge, Nexø, Hasle og Gudhjem. Samlet ét sted og opdateret hver morgen.",
+    "en": "Find today's events, films and open restaurants in Rønne, Svaneke, Allinge, Nexø, Hasle and Gudhjem. All in one place and updated every morning.",
+    "de": "Heutige Veranstaltungen, Filme und geöffnete Restaurants in Rønne, Svaneke, Allinge, Nexø, Hasle und Gudhjem. An einem Ort und jeden Morgen aktualisiert.",
+    "sv": "Dagens evenemang, film och matställen som har öppet i Rønne, Svaneke, Allinge, Nexø, Hasle och Gudhjem. Samlat på ett ställe och uppdaterat varje morgon.",
+}
+def forside_jsonld():
+    org = {"@type": "Organization", "@id": BASE + "#org", "name": "Det sker på Bornholm", "url": BASE,
+           "logo": BASE + "fb-profil-bornholm.png", "sameAs": [FB_BORNHOLM]}
+    site = {"@type": "WebSite", "@id": BASE + "#site", "name": "detskeri.dk", "url": BASE, "inLanguage": LANG, "publisher": {"@id": BASE + "#org"}}
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [org, site]}, ensure_ascii=False) + "</script>"
 def fb_link(style=""):
     return f'<a href="{FB_BORNHOLM}" rel="noopener"{style}>{E(L("Følg os på Facebook"))}</a>'
 
@@ -496,7 +509,7 @@ def main():
                    .replace("{{SRC}}", L("Arrangementer fra")).replace("{{TODAY}}", L("I dag")).replace("{{TOMORROW}}", L("I morgen"))
                    .replace("{{FIX}}", L("Mangler der noget, eller er en tid forkert? Skriv til")).replace("{{UP}}", "../" * depth).replace("{{COOKIE}}", L("Cookie-valg")).replace("{{FB}}", fb_link())
                    .replace("{{ADDURL}}", "../" * depth + LANG_PRE[LANG] + "tilfoej/").replace("{{ADD}}", tilfoej.link_text(LANG)).replace("{{NEWS}}", tilmeld.box(g["slug"], LANG)).replace("{{NEWSCSS}}", tilmeld.assets()[0]).replace("{{NEWSJS}}", tilmeld.assets()[1])
-                   .replace("{{VALGDAG}}", L("Vælg dag")).replace("{{OGLOCALE}}", {"da": "da_DK", "en": "en_GB", "de": "de_DE", "sv": "sv_SE"}[LANG]))
+                   .replace("{{VALGDAG}}", L("Vælg dag")).replace("{{OGLOCALE}}", OGLOCALE[LANG]))
             out = re.sub(r"<title>.*?</title>", lambda _m: "<title>" + E(seo_title(g)) + "</title>", out, count=1)
             dst = site / path; dst.mkdir(parents=True, exist_ok=True)
             (dst / "index.html").write_text(newwin(out), encoding="utf-8")
@@ -513,6 +526,7 @@ def main():
         hreflang = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{LANG_PRE[l]}">' for l in LANGS) + f'\n<link rel="alternate" hreflang="x-default" href="{BASE}">'
         ttl = {"da": "Det sker i …", "en": "What's on in …", "de": "Was ist los in …", "sv": "Det händer i …"}[LANG]
         out = ((ROOT / "forside.html").read_text(encoding="utf-8").replace("{{LANG}}", LANG).replace("{{TITLE}}", E(ttl))
+               .replace("{{DESC}}", E(FORSIDE_DESC[LANG])).replace("{{OGLOCALE}}", OGLOCALE[LANG]).replace("{{JSONLD}}", forside_jsonld())
                .replace("{{H2}}", E(L("Hvad sker der i dag?"))).replace("{{LEAD}}", E(L("Se dagens arrangementer, film og spisesteder med åbent i hver by.")))
                .replace("{{CARDS}}", "".join(cards)).replace("{{TOWN}}", tegning.svg("bornholm")).replace("{{LANGS}}", langs).replace("{{HREFLANG}}", hreflang).replace("{{CANON}}", BASE + LANG_PRE[LANG])
                .replace("{{UP}}", "../" * depth).replace("{{COOKIE}}", L("Cookie-valg")).replace("{{FB}}", fb_link())
@@ -524,9 +538,9 @@ def main():
     for LANG in LANGS:
         path = LANG_PRE[LANG] + "tilfoej/"; depth = path.count("/"); up = "../" * depth
         langs = "".join(f'<a href="{up}{LANG_PRE[l]}tilfoej/" hreflang="{l}" lang="{l}" aria-current="{str(l == LANG).lower()}">{l.upper()}</a>' for l in LANGS)
-        hreflang = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{LANG_PRE[l]}tilfoej/">' for l in LANGS)
+        hreflang = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{LANG_PRE[l]}tilfoej/">' for l in LANGS) + f'\n<link rel="alternate" hreflang="x-default" href="{BASE}tilfoej/">'
         dst = site / path; dst.mkdir(parents=True, exist_ok=True)
-        (dst / "index.html").write_text(tilfoej.page(LANG, up, up + LANG_PRE[LANG], langs, hreflang, BASE + path), encoding="utf-8")
+        (dst / "index.html").write_text(tilfoej.page(LANG, up, up + LANG_PRE[LANG], langs, hreflang, BASE + path, OGLOCALE[LANG]), encoding="utf-8")
         sitemap.append(BASE + path)
     for l in LANGS:
         d = site / LANG_PRE[l] / "tak"; d.mkdir(parents=True, exist_ok=True)
