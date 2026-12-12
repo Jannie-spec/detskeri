@@ -1,12 +1,12 @@
 # Dagligt Facebook-opslag på "Det sker på Bornholm" og "Det sker i Gudhjem": et billede med dagens program
 # (samme stil som nyhedsbrevet) + tekst, der sender folk til hjemmesiden og nyhedsbrevet. Ca. kl. 9.40 dansk tid,
-# efter morgenens opdatering af arrangementerne.
+# efter morgenens opdatering af arrangementerne. Kommer GitHubs kørsel først efter kl. 15, springes dagen over.
 # Kræver hemmelighederne FB_PAGE_TOKEN_BORNHOLM og FB_PAGE_TOKEN_GUDHJEM (Settings → Secrets and variables → Actions).
 # data/facebook.json husker, hvilke dage der er slået op, så en ekstra kørsel ikke poster igen.
 name: Facebook
 on:
   schedule:
-    - cron: "40 7,8 * * *"      # GitHub kører i UTC: begge tider prøves, vagten nedenfor poster kun efter kl. 9 dansk tid
+    - cron: "23,53 8-12 * * *"  # UTC, skæve minuttal (GitHub udskyder ofte kørsler); vagten poster kun kl. 9–15 dansk tid, og kun én gang pr. dag
   workflow_dispatch:
     inputs:
       slaa_op:
@@ -31,7 +31,7 @@ jobs:
         name: Vagt
         run: |
           H=$(TZ=Europe/Copenhagen date +%H)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$H" -lt 9 ]; then echo "Før kl. 9 dansk tid"; echo koer=0 >> $GITHUB_OUTPUT; else echo koer=1 >> $GITHUB_OUTPUT; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$H" -lt 9 ] || [ "$H" -ge 15 ]; }; then echo "Uden for kl. 9–15 dansk tid (dagens program skal ikke komme om aftenen)"; echo koer=0 >> $GITHUB_OUTPUT; else echo koer=1 >> $GITHUB_OUTPUT; fi
       - uses: actions/checkout@v5
         if: steps.v.outputs.koer == '1'
       - uses: actions/setup-python@v6
