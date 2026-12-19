@@ -79,3 +79,7 @@ jobs:
       - id: deploy
         if: steps.v.outputs.hent != 'skip'
         uses: actions/deploy-pages@v4
+      - name: Meld siderne til IndexNow (Bing m.fl.)
+        if: steps.v.outputs.hent == '1'
+        continue-on-error: true
+        run: python tools/indexnow.py
