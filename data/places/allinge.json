@@ -302,12 +302,12 @@
   "desc_en": "Café in the Hammershus Visitor Centre with open sandwiches, salads, cake and views of the castle ruin.",
   "desc_de": "Café im Besucherzentrum Hammershus mit Smørrebrød, Salaten, Kuchen und Blick auf die Burgruine.",
   "desc_sv": "Café i Hammershus besökscenter med smørrebrød, sallader, kaka och utsikt över borgruinen.",
-  "label": "Til 1. nov.: alle dage 10–16 (caféen lukker 15.30) · derefter lør–søn til 13. dec. samt 27.–30. dec.",
+  "label": "Til 1. nov.: alle dage 10–16 (caféen lukker 15.30) · derefter lør–søn til 13. dec. samt 28.–30. dec.",
   "seasons": [
    {"from": "04-01", "to": "10-18", "hours": {"all": [["09:00","15:30"]]}},
    {"from": "10-19", "to": "11-01", "hours": {"all": [["10:00","15:30"]]}},
    {"from": "11-02", "to": "12-13", "hours": {"0": [["10:00","15:30"]], "6": [["10:00","15:30"]]}},
-   {"from": "12-27", "to": "12-30", "hours": {"all": [["10:00","15:30"]]}}
+   {"from": "12-28", "to": "12-30", "hours": {"all": [["10:00","15:30"]]}}
   ],
   "src": ["https://brohusethammershus.dk/aabningstider/"],
   "sure": false
