@@ -156,8 +156,8 @@
   "desc_en": "Chocolatier's shop with handmade chocolates, chocolate-coated marshmallows and ice cream.",
   "desc_de": "Laden der Chocolaterie mit handgemachten Pralinen, Schokoküssen und Eis.",
   "desc_sv": "Chokladmakarens butik med handgjort konfekt, gräddbullar och glass.",
-  "label": "Alle dage 11–16.30",
-  "hours": {"all": [["11:00", "16:30"]]},
+  "label": "27.–30/12 11–16 · lukket 31/12 · ellers alle dage 11–16.30",
+  "seasons": [{"from": "12-24", "to": "12-26", "hours": {}}, {"from": "12-27", "to": "12-30", "hours": {"all": [["11:00","16:00"]]}}, {"from": "12-31", "to": "12-31", "hours": {}}, {"from": "01-01", "to": "12-23", "hours": {"all": [["11:00","16:30"]]}}],
   "src": ["https://kjaerstrup.dk/pages/butikker"],
   "sure": true
  },
