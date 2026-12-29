@@ -1,10 +1,19 @@
-Rønne 304
-Aakirkeby 231
-Nexø 81
-Svaneke 59
+Rønne 301
+Aakirkeby 232
+Nexø 82
+Svaneke 58
 Østermarie 29
 Gudhjem 108
-Allinge 132
-Klemensker 33
-Hasle 38
-Arrangementer: 1008
+Allinge 134
+Klemensker 32
+Hasle 40
+Arrangementer: 1009
+Kunne ikke hente https://www.bornholmertaarnet.dk/ Page.goto: Timeout 45000ms exceeded.
+Call log:
+  - navigating to "https://www.bornholmertaarnet.dk/", waiting until "domcontentloaded"
+
+Kunne ikke hente https://www.bornholmertaarnet.dk/efterarsferie/ Page.goto: Timeout 45000ms exceeded.
+Call log:
+  - navigating to "https://www.bornholmertaarnet.dk/efterarsferie/", waiting until "domcontentloaded"
+
+Bornholmertårnet: kunne ikke hentes – bruger sidste gode resultat
